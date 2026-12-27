@@ -1,0 +1,286 @@
+{
+  "dataset": "CIFAR-10 (20000 train / 4000 val)",
+  "architecture": "CompactVGGNet (Conv-BN-ReLU)",
+  "device": "mps",
+  "class_names": [
+    "plane",
+    "car",
+    "bird",
+    "cat",
+    "deer",
+    "dog",
+    "frog",
+    "horse",
+    "ship",
+    "truck"
+  ],
+  "base_epochs": 8,
+  "finetune_epochs": 4,
+  "methods": {
+    "dense_baseline": {
+      "top1_accuracy": 0.7885,
+      "worst_class_accuracy": 0.5781,
+      "per_class_accuracy": {
+        "plane": 0.8061,
+        "car": 0.8873,
+        "bird": 0.6739,
+        "cat": 0.5781,
+        "deer": 0.7859,
+        "dog": 0.8052,
+        "frog": 0.785,
+        "horse": 0.8059,
+        "ship": 0.8892,
+        "truck": 0.8673
+      },
+      "widths": [
+        48,
+        48,
+        96,
+        96,
+        160,
+        160
+      ],
+      "params": 517914,
+      "size_mb": 1.976,
+      "macs": 78005824,
+      "macs_m": 78.01,
+      "latency_p50_ms": 0.689,
+      "latency_p95_ms": 0.894,
+      "unstructured_sparsity": 0.0,
+      "macs_reduction_pct": 0.0,
+      "cpu_speedup": 1.0,
+      "verdict": {
+        "gates": {
+          "top1_drop": {
+            "value": 0.0,
+            "limit": "<= 0.030",
+            "pass": true
+          },
+          "macs_reduction": {
+            "value": 0.0,
+            "limit": ">= 0.35",
+            "pass": false
+          },
+          "cpu_speedup": {
+            "value": 1.0,
+            "limit": ">= 1.15x",
+            "pass": false
+          }
+        },
+        "all_pass": false
+      }
+    },
+    "unstructured_l1_50": {
+      "top1_accuracy": 0.6617,
+      "worst_class_accuracy": 0.4767,
+      "per_class_accuracy": {
+        "plane": 0.7453,
+        "car": 0.765,
+        "bird": 0.6184,
+        "cat": 0.6172,
+        "deer": 0.5937,
+        "dog": 0.6935,
+        "frog": 0.5674,
+        "horse": 0.4767,
+        "ship": 0.9114,
+        "truck": 0.6462
+      },
+      "widths": [
+        48,
+        48,
+        96,
+        96,
+        160,
+        160
+      ],
+      "params": 517914,
+      "size_mb": 1.976,
+      "macs": 78005824,
+      "macs_m": 78.01,
+      "latency_p50_ms": 0.643,
+      "latency_p95_ms": 0.853,
+      "unstructured_sparsity": 0.5,
+      "macs_reduction_pct": 0.0,
+      "cpu_speedup": 1.07,
+      "verdict": {
+        "gates": {
+          "top1_drop": {
+            "value": 0.1268,
+            "limit": "<= 0.030",
+            "pass": false
+          },
+          "macs_reduction": {
+            "value": 0.0,
+            "limit": ">= 0.35",
+            "pass": false
+          },
+          "cpu_speedup": {
+            "value": 1.07,
+            "limit": ">= 1.15x",
+            "pass": false
+          }
+        },
+        "all_pass": false
+      }
+    },
+    "structured_l1_35_oneshot": {
+      "top1_accuracy": 0.1475,
+      "worst_class_accuracy": 0.0,
+      "per_class_accuracy": {
+        "plane": 0.0,
+        "car": 0.0,
+        "bird": 0.0,
+        "cat": 0.4479,
+        "deer": 0.9659,
+        "dog": 0.0,
+        "frog": 0.0544,
+        "horse": 0.0,
+        "ship": 0.0,
+        "truck": 0.0
+      },
+      "widths": [
+        31,
+        31,
+        62,
+        62,
+        104,
+        104
+      ],
+      "params": 218594,
+      "size_mb": 0.834,
+      "macs": 32943632,
+      "macs_m": 32.94,
+      "latency_p50_ms": 0.435,
+      "latency_p95_ms": 0.642,
+      "unstructured_sparsity": 0.0,
+      "macs_reduction_pct": 57.8,
+      "cpu_speedup": 1.58,
+      "verdict": {
+        "gates": {
+          "top1_drop": {
+            "value": 0.641,
+            "limit": "<= 0.030",
+            "pass": false
+          },
+          "macs_reduction": {
+            "value": 0.5777,
+            "limit": ">= 0.35",
+            "pass": true
+          },
+          "cpu_speedup": {
+            "value": 1.58,
+            "limit": ">= 1.15x",
+            "pass": true
+          }
+        },
+        "all_pass": false
+      }
+    },
+    "structured_l1_35_finetuned": {
+      "top1_accuracy": 0.7883,
+      "worst_class_accuracy": 0.5417,
+      "per_class_accuracy": {
+        "plane": 0.7827,
+        "car": 0.9137,
+        "bird": 0.7222,
+        "cat": 0.5417,
+        "deer": 0.8005,
+        "dog": 0.7117,
+        "frog": 0.8653,
+        "horse": 0.7862,
+        "ship": 0.8947,
+        "truck": 0.86
+      },
+      "widths": [
+        31,
+        31,
+        62,
+        62,
+        104,
+        104
+      ],
+      "params": 218594,
+      "size_mb": 0.834,
+      "macs": 32943632,
+      "macs_m": 32.94,
+      "latency_p50_ms": 0.437,
+      "latency_p95_ms": 0.558,
+      "unstructured_sparsity": 0.0,
+      "macs_reduction_pct": 57.8,
+      "cpu_speedup": 1.58,
+      "verdict": {
+        "gates": {
+          "top1_drop": {
+            "value": 0.0002,
+            "limit": "<= 0.030",
+            "pass": true
+          },
+          "macs_reduction": {
+            "value": 0.5777,
+            "limit": ">= 0.35",
+            "pass": true
+          },
+          "cpu_speedup": {
+            "value": 1.58,
+            "limit": ">= 1.15x",
+            "pass": true
+          }
+        },
+        "all_pass": true
+      }
+    },
+    "structured_taylor_40_iter": {
+      "top1_accuracy": 0.7885,
+      "worst_class_accuracy": 0.5729,
+      "per_class_accuracy": {
+        "plane": 0.8294,
+        "car": 0.9017,
+        "bird": 0.7271,
+        "cat": 0.5729,
+        "deer": 0.781,
+        "dog": 0.7247,
+        "frog": 0.8601,
+        "horse": 0.769,
+        "ship": 0.8643,
+        "truck": 0.8477
+      },
+      "widths": [
+        29,
+        29,
+        57,
+        57,
+        96,
+        96
+      ],
+      "params": 186360,
+      "size_mb": 0.711,
+      "macs": 28307904,
+      "macs_m": 28.31,
+      "latency_p50_ms": 0.532,
+      "latency_p95_ms": 0.975,
+      "unstructured_sparsity": 0.0,
+      "macs_reduction_pct": 63.7,
+      "cpu_speedup": 1.3,
+      "verdict": {
+        "gates": {
+          "top1_drop": {
+            "value": 0.0,
+            "limit": "<= 0.030",
+            "pass": true
+          },
+          "macs_reduction": {
+            "value": 0.6371,
+            "limit": ">= 0.35",
+            "pass": true
+          },
+          "cpu_speedup": {
+            "value": 1.3,
+            "limit": ">= 1.15x",
+            "pass": true
+          }
+        },
+        "all_pass": true
+      }
+    }
+  }
+}

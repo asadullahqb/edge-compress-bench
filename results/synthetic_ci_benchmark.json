@@ -1,0 +1,286 @@
+{
+  "dataset": "Synthetic 10-Class Vision (offline CI)",
+  "architecture": "CompactVGGNet (Conv-BN-ReLU)",
+  "device": "mps",
+  "class_names": [
+    "cls_0",
+    "cls_1",
+    "cls_2",
+    "cls_3",
+    "cls_4",
+    "cls_5",
+    "cls_6",
+    "cls_7",
+    "cls_8",
+    "cls_9"
+  ],
+  "base_epochs": 4,
+  "finetune_epochs": 2,
+  "methods": {
+    "dense_baseline": {
+      "top1_accuracy": 1.0,
+      "worst_class_accuracy": 1.0,
+      "per_class_accuracy": {
+        "cls_0": 1.0,
+        "cls_1": 1.0,
+        "cls_2": 1.0,
+        "cls_3": 1.0,
+        "cls_4": 1.0,
+        "cls_5": 1.0,
+        "cls_6": 1.0,
+        "cls_7": 1.0,
+        "cls_8": 1.0,
+        "cls_9": 1.0
+      },
+      "widths": [
+        48,
+        48,
+        96,
+        96,
+        160,
+        160
+      ],
+      "params": 517914,
+      "size_mb": 1.976,
+      "macs": 78005824,
+      "macs_m": 78.01,
+      "latency_p50_ms": 0.631,
+      "latency_p95_ms": 0.804,
+      "unstructured_sparsity": 0.0,
+      "macs_reduction_pct": 0.0,
+      "cpu_speedup": 1.0,
+      "verdict": {
+        "gates": {
+          "top1_drop": {
+            "value": 0.0,
+            "limit": "<= 0.030",
+            "pass": true
+          },
+          "macs_reduction": {
+            "value": 0.0,
+            "limit": ">= 0.35",
+            "pass": false
+          },
+          "cpu_speedup": {
+            "value": 1.0,
+            "limit": ">= 1.15x",
+            "pass": false
+          }
+        },
+        "all_pass": false
+      }
+    },
+    "unstructured_l1_50": {
+      "top1_accuracy": 1.0,
+      "worst_class_accuracy": 1.0,
+      "per_class_accuracy": {
+        "cls_0": 1.0,
+        "cls_1": 1.0,
+        "cls_2": 1.0,
+        "cls_3": 1.0,
+        "cls_4": 1.0,
+        "cls_5": 1.0,
+        "cls_6": 1.0,
+        "cls_7": 1.0,
+        "cls_8": 1.0,
+        "cls_9": 1.0
+      },
+      "widths": [
+        48,
+        48,
+        96,
+        96,
+        160,
+        160
+      ],
+      "params": 517914,
+      "size_mb": 1.976,
+      "macs": 78005824,
+      "macs_m": 78.01,
+      "latency_p50_ms": 0.721,
+      "latency_p95_ms": 0.88,
+      "unstructured_sparsity": 0.5,
+      "macs_reduction_pct": 0.0,
+      "cpu_speedup": 0.88,
+      "verdict": {
+        "gates": {
+          "top1_drop": {
+            "value": 0.0,
+            "limit": "<= 0.030",
+            "pass": true
+          },
+          "macs_reduction": {
+            "value": 0.0,
+            "limit": ">= 0.35",
+            "pass": false
+          },
+          "cpu_speedup": {
+            "value": 0.88,
+            "limit": ">= 1.15x",
+            "pass": false
+          }
+        },
+        "all_pass": false
+      }
+    },
+    "structured_l1_35_oneshot": {
+      "top1_accuracy": 0.05,
+      "worst_class_accuracy": 0.0,
+      "per_class_accuracy": {
+        "cls_0": 0.0,
+        "cls_1": 1.0,
+        "cls_2": 0.0,
+        "cls_3": 0.0,
+        "cls_4": 0.0,
+        "cls_5": 0.0,
+        "cls_6": 0.0,
+        "cls_7": 0.0,
+        "cls_8": 0.0,
+        "cls_9": 0.0
+      },
+      "widths": [
+        31,
+        31,
+        62,
+        62,
+        104,
+        104
+      ],
+      "params": 218594,
+      "size_mb": 0.834,
+      "macs": 32943632,
+      "macs_m": 32.94,
+      "latency_p50_ms": 0.445,
+      "latency_p95_ms": 0.566,
+      "unstructured_sparsity": 0.0,
+      "macs_reduction_pct": 57.8,
+      "cpu_speedup": 1.42,
+      "verdict": {
+        "gates": {
+          "top1_drop": {
+            "value": 0.95,
+            "limit": "<= 0.030",
+            "pass": false
+          },
+          "macs_reduction": {
+            "value": 0.5777,
+            "limit": ">= 0.35",
+            "pass": true
+          },
+          "cpu_speedup": {
+            "value": 1.42,
+            "limit": ">= 1.15x",
+            "pass": true
+          }
+        },
+        "all_pass": false
+      }
+    },
+    "structured_l1_35_finetuned": {
+      "top1_accuracy": 1.0,
+      "worst_class_accuracy": 1.0,
+      "per_class_accuracy": {
+        "cls_0": 1.0,
+        "cls_1": 1.0,
+        "cls_2": 1.0,
+        "cls_3": 1.0,
+        "cls_4": 1.0,
+        "cls_5": 1.0,
+        "cls_6": 1.0,
+        "cls_7": 1.0,
+        "cls_8": 1.0,
+        "cls_9": 1.0
+      },
+      "widths": [
+        31,
+        31,
+        62,
+        62,
+        104,
+        104
+      ],
+      "params": 218594,
+      "size_mb": 0.834,
+      "macs": 32943632,
+      "macs_m": 32.94,
+      "latency_p50_ms": 0.44,
+      "latency_p95_ms": 0.65,
+      "unstructured_sparsity": 0.0,
+      "macs_reduction_pct": 57.8,
+      "cpu_speedup": 1.43,
+      "verdict": {
+        "gates": {
+          "top1_drop": {
+            "value": 0.0,
+            "limit": "<= 0.030",
+            "pass": true
+          },
+          "macs_reduction": {
+            "value": 0.5777,
+            "limit": ">= 0.35",
+            "pass": true
+          },
+          "cpu_speedup": {
+            "value": 1.43,
+            "limit": ">= 1.15x",
+            "pass": true
+          }
+        },
+        "all_pass": true
+      }
+    },
+    "structured_taylor_40_iter": {
+      "top1_accuracy": 1.0,
+      "worst_class_accuracy": 1.0,
+      "per_class_accuracy": {
+        "cls_0": 1.0,
+        "cls_1": 1.0,
+        "cls_2": 1.0,
+        "cls_3": 1.0,
+        "cls_4": 1.0,
+        "cls_5": 1.0,
+        "cls_6": 1.0,
+        "cls_7": 1.0,
+        "cls_8": 1.0,
+        "cls_9": 1.0
+      },
+      "widths": [
+        29,
+        29,
+        57,
+        57,
+        96,
+        96
+      ],
+      "params": 186360,
+      "size_mb": 0.711,
+      "macs": 28307904,
+      "macs_m": 28.31,
+      "latency_p50_ms": 0.538,
+      "latency_p95_ms": 0.751,
+      "unstructured_sparsity": 0.0,
+      "macs_reduction_pct": 63.7,
+      "cpu_speedup": 1.17,
+      "verdict": {
+        "gates": {
+          "top1_drop": {
+            "value": 0.0,
+            "limit": "<= 0.030",
+            "pass": true
+          },
+          "macs_reduction": {
+            "value": 0.6371,
+            "limit": ">= 0.35",
+            "pass": true
+          },
+          "cpu_speedup": {
+            "value": 1.17,
+            "limit": ">= 1.15x",
+            "pass": true
+          }
+        },
+        "all_pass": true
+      }
+    }
+  }
+}
