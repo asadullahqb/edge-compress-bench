@@ -101,7 +101,7 @@ edge-compress-bench/
 ├── src/edge_compress_bench/
 │   ├── models.py       # CompactVGGNet (Conv-BN-ReLU) + exact MACs/latency profilers
 │   ├── pruners.py      # Unstructured L1, physical L1 & first-order Taylor channel surgery
-│   ├── data.py         # CIFAR-10 + fast offline synthetic vision dataloaders
+│   ├── datasets.py     # CIFAR-10 + fast offline synthetic vision dataloaders
 │   ├── benchmark.py    # Training, pruning pipeline & deployment release gate checks
 │   ├── plots.py        # Pareto frontier, physical channel width & per-class plots
 │   └── cli.py          # `edge-compress-bench` CLI entry point
